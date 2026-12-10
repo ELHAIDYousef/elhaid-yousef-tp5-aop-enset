@@ -3,6 +3,7 @@ package ma.enset.aspects;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.logging.Logger;
@@ -13,6 +14,7 @@ import java.util.logging.Logger;
  */
 @Aspect
 @Component
+@Order(2)
 public class LogAspect {
     private final Logger logger = Logger.getLogger(LogAspect.class.getName());
 
