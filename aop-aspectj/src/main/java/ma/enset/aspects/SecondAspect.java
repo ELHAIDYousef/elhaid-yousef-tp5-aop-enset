@@ -1,10 +1,8 @@
 package ma.enset.aspects;
 
 import org.aspectj.lang.ProceedingJoinPoint;
-import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.DeclarePrecedence;
 import org.aspectj.lang.annotation.Pointcut;
 
@@ -19,13 +17,10 @@ public class SecondAspect {
     public void pc1() {
     }
 
-    @Before("pc1()")
-    public void beforeMain() {
+    @Around("pc1()")
+    public void aroundMain(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
         System.out.println("Avant main (syntaxe classe)");
-    }
-
-    @After("pc1()")
-    public void afterMain() {
+        proceedingJoinPoint.proceed();
         System.out.println("Après main (syntaxe classe)");
     }
 }
