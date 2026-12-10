@@ -1,10 +1,9 @@
 package ma.enset;
 
+import ma.enset.config.MyConfig;
 import ma.enset.service.IMetier;
 import ma.enset.service.SecurityContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 import java.util.Arrays;
 
@@ -12,8 +11,6 @@ import java.util.Arrays;
  *
  * @author Yousef ELHAID
  */
-@ComponentScan(value = {"ma.enset.service", "ma.enset.aspects"})
-@EnableAspectJAutoProxy
 public class Application {
     public static void main(String[] args) {
         String utilisateur = args.length > 0 ? args[0] : "root";
@@ -26,7 +23,7 @@ public class Application {
             System.out.println(e.getMessage());
             return;
         }
-        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(Application.class)) {
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(MyConfig.class)) {
             IMetier metier = context.getBean(IMetier.class);
             System.out.println("Classe de l'objet injecté : " + metier.getClass().getName());
             try {
