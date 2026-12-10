@@ -16,7 +16,7 @@ import java.util.logging.Logger;
 public class LogAspect {
     private final Logger logger = Logger.getLogger(LogAspect.class.getName());
 
-    @Around("execution(* ma.enset.service..*.*(..))")
+    @Around("@annotation(ma.enset.aspects.Log)")
     public Object log(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
         long t1 = System.currentTimeMillis();
         logger.info("Avant " + proceedingJoinPoint.getSignature());

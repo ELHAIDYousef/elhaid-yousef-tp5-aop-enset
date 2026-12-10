@@ -1,5 +1,6 @@
 package ma.enset.service;
 
+import ma.enset.aspects.Log;
 import org.springframework.stereotype.Service;
 
 /**
@@ -8,11 +9,13 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class MetierImpl implements IMetier {
+    @Log
     @Override
     public void process() {
         System.out.println("Traitement métier (process) ...");
     }
 
+    @Log
     @Override
     public double compute() {
         double data = 78;
