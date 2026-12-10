@@ -7,11 +7,9 @@ package ma.enset.aspects;
 public aspect FirstAspect {
     pointcut pc1(): execution(* ma.enset.test.Application.main(..));
 
-    before(): pc1() {
+    void around(): pc1() {
         System.out.println("Avant main (syntaxe AspectJ)");
-    }
-
-    after(): pc1() {
+        proceed();
         System.out.println("Après main (syntaxe AspectJ)");
     }
 }
